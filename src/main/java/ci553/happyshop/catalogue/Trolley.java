@@ -59,7 +59,16 @@ public class Trolley {
      * }
      */
     public void addProduct(Product product) {
-        products.add(product); // product is appended to the end of the trolley
+        for (Product p: products){
+            if(product.getProductId().equals(p.getProductId())){
+                p.setOrderedQuantity(p.getOrderedQuantity()+product.getOrderedQuantity());
+                return;
+            }
+        }
+        Product copy = new Product(product.getProductId(),
+                product.getProductDescription(),
+                product.getUnitPrice());
+        products.add(copy); // product is appended to the end of the trolley
     }
 
     public ArrayList<Product> getProducts() {
