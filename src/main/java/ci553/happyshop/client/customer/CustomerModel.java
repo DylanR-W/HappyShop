@@ -76,9 +76,34 @@ public class CustomerModel {
     void addToTrolley(){
         if(searchResult != null){
             // Add the selected product to the trolley.
-            // Currently this simply appends the product to the end of the list.
-            // TODO: Improve the organisation of the trolley (see class Trolley).
-            trolley.addProduct(searchResult);
+            Product latestProduct = databaseRW.searchProductById(searchResult.getProductId()); //checks stock from database
+            int existingQuant = 0; //sets existing quantity to 0 as it may not be in the cart if its only been searched
+
+            for (Product p : trolley.getProducts()) {
+                if (p.getProductId().equals(searchResult.getProductId())) {
+                    existingQuant = p.getOrderedQuantity();
+                    break;
+                }
+            }
+            /* line 82-87 are similiar to the trolley class,
+             checks if product exists within the trolley and
+             gets the current ordered quantity */
+
+            if (latestProduct != null &&  //if not null
+                    existingQuant + searchResult.getOrderedQuantity() <= latestProduct.getStockQuantity()) {
+
+                // for line 92-93, if existing quant AND ordered quant is LESS/= to database stock
+
+
+                trolley.addProduct(searchResult); //if enough stock add to product
+
+
+            } else {
+
+                searchResultProductText = "Not enough stock available."; //error saying no stock
+            }
+
+
             // Build a formatted string so the trolley contents can be displayed in the UI
             trolleyContentsText = ProductListFormatter.buildString(trolley.getProducts());
         }

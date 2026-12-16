@@ -78,25 +78,12 @@ public class Product implements Comparable<Product> {
         return productInfo;
     }
 
-
-    /** alternative constructors retained for possible future use.
-     *
-    public Product(String id, String des, double aPrice, int orderedQuantity) {
-        proId = id;
-        proDescription = des;
-        unitPrice = aPrice;
-        this.orderedQuantity = orderedQuantity;
-    }
-     */
-
     public Product(String id, String des, double aPrice) {
         proId = id;
         proDescription = des;
         unitPrice = aPrice;
         this.orderedQuantity = orderedQuantity;
     }
-
-
 
 }
 
