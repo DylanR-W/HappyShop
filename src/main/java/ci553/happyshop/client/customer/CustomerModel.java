@@ -47,10 +47,11 @@ public class CustomerModel {
 
     //SELECT productID, description, image, unitPrice,inStock quantity
     void search(){
-        String productId = cusView.tfId.getText().trim();
+        String productId = cusView.tfIdAndKeyword.getText().trim();  // uses tfIdAndKeyword instead of ID
         if(!productId.isEmpty()){
-            searchResult = databaseRW.searchProductById(productId); //search database
-            if(searchResult != null && searchResult.getStockQuantity()>0){
+            ArrayList<Product> results = databaseRW.searchProducts(productId); //search database for product ID and Keywords (through databaseRW.java --> DerbyRW.javaa)
+            if(!results.isEmpty()){  // checking if the results returned (from database) is empty or not
+                searchResult = results.get(0); // takes the first item from the results list if they match the ID or keywords
                 double unitPrice = searchResult.getUnitPrice();
                 String description = searchResult.getProductDescription();
                 int stock = searchResult.getStockQuantity();
@@ -62,13 +63,13 @@ public class CustomerModel {
             }
             else{
                 searchResult =null;
-                searchResultProductText = "No Product was found with ID " + productId;
-                System.out.println("No Product was found with ID " + productId);
+                searchResultProductText = "No Product was found with ID or Keyword" + productId;
+                System.out.println("No Product was found with ID or Keyword" + productId);
             }
         }else{
             searchResult =null;
-            searchResultProductText = "Please type ProductID";
-            System.out.println("Please type ProductID.");
+            searchResultProductText = "Please type ProductID or Keyword";
+            System.out.println("Please type ProductID or Keyword");
         }
         updateView();
     }
@@ -76,9 +77,34 @@ public class CustomerModel {
     void addToTrolley(){
         if(searchResult != null){
             // Add the selected product to the trolley.
-            // Currently this simply appends the product to the end of the list.
-            // TODO: Improve the organisation of the trolley (see class Trolley).
-            trolley.addProduct(searchResult);
+            Product latestProduct = databaseRW.searchProductById(searchResult.getProductId()); //checks stock from database
+            int existingQuant = 0; //sets existing quantity to 0 as it may not be in the cart if its only been searched
+
+            for (Product p : trolley.getProducts()) {
+                if (p.getProductId().equals(searchResult.getProductId())) {
+                    existingQuant = p.getOrderedQuantity();
+                    break;
+                }
+            }
+            /* line 82-87 are similiar to the trolley class,
+             checks if product exists within the trolley and
+             gets the current ordered quantity */
+
+            if (latestProduct != null &&  //if not null
+                    existingQuant + searchResult.getOrderedQuantity() <= latestProduct.getStockQuantity()) {
+
+                // for line 92-93, if existing quant AND ordered quant is LESS/= to database stock
+
+
+                trolley.addProduct(searchResult); //if enough stock add to product
+
+
+            } else {
+
+                searchResultProductText = "Not enough stock available."; //error saying no stock
+            }
+
+
             // Build a formatted string so the trolley contents can be displayed in the UI
             trolleyContentsText = ProductListFormatter.buildString(trolley.getProducts());
         }

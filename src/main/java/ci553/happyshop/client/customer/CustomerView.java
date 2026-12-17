@@ -36,8 +36,7 @@ public class CustomerView  {
 
     TextField tfId; //for user input on the search page. Made accessible so it can be accessed or modified by CustomerModel
     TextField tfKeyword; // part of the product description
-                         // for user input on the search page.
-                         // Optional extension: made accessible so it can be accessed by CustomerModel
+    TextField tfIdAndKeyword;  //combined ID and Keyword search box
 
     //four UI controls needs updating when program going on
     private ImageView ivProduct; //image area in searchPage
@@ -78,20 +77,26 @@ public class CustomerView  {
         Label laPageTitle = new Label("🔍 Browse & Search Products 🔍");
         laPageTitle.setStyle(UIStyle.labelTitleStyle);
 
-        Label laId = new Label("ID:" + " ".repeat(11));
-        laId.setStyle(UIStyle.labelStyle);
-        tfId = new TextField();
-        tfId.setPromptText("eg. 0001");
-        tfId.setStyle(UIStyle.customerTextFieldStyle);
+//        Label laId = new Label("ID:" + " ".repeat(11));
+//        laId.setStyle(UIStyle.labelStyle);
+//        tfId = new TextField();
+//        tfId.setPromptText("eg. 0001");
+//        tfId.setStyle(UIStyle.customerTextFieldStyle);
+//        HBox hbId = new HBox(10, laId, tfId);
 
-        HBox hbId = new HBox(10, laId, tfId);
+//        Label laKeyword = new Label("Keyword:");
+//        laKeyword.setStyle(UIStyle.labelStyle);
+//        tfKeyword = new TextField();
+//        tfKeyword.setPromptText("Part of pro_desc (opt task)");
+//        tfKeyword.setStyle(UIStyle.customerTextFieldStyle);
+//        HBox hbName = new HBox(10, laKeyword, tfKeyword);
 
-        Label laKeyword = new Label("Keyword:");
-        laKeyword.setStyle(UIStyle.labelStyle);
-        tfKeyword = new TextField();
-        tfKeyword.setPromptText("Part of pro_desc (opt task)");
-        tfKeyword.setStyle(UIStyle.customerTextFieldStyle);
-        HBox hbName = new HBox(10, laKeyword, tfKeyword);
+        Label laIdAndKeyword = new Label("ID and Keyword:" + " ".repeat(11));
+        laIdAndKeyword.setStyle(UIStyle.labelStyle);
+        tfIdAndKeyword = new TextField();
+        tfIdAndKeyword.setPromptText("eg. 0001");
+        tfIdAndKeyword.setStyle(UIStyle.customerTextFieldStyle);
+        HBox hbIdAndKeyword = new HBox(10, laIdAndKeyword, tfIdAndKeyword);
 
         Label laPlaceHolder = new Label(  " ".repeat(15)); //create left-side spacing so that this HBox aligns with others in the layout.
         Button btnSearch = new Button("Search");
@@ -115,7 +120,7 @@ public class CustomerView  {
         HBox hbSearchResult = new HBox(5, ivProduct, lbProductText);
         hbSearchResult.setAlignment(Pos.CENTER_LEFT);
 
-        VBox vbSearchPage = new VBox(15, laPageTitle, hbId, hbName, hbBtns, hbSearchResult);
+        VBox vbSearchPage = new VBox(15, laPageTitle, hbIdAndKeyword, hbBtns, hbSearchResult);   // , hbName
         vbSearchPage.setPrefWidth(COLUMN_WIDTH);
         vbSearchPage.setAlignment(Pos.TOP_CENTER);
         vbSearchPage.setStyle("-fx-padding: 15px;");
